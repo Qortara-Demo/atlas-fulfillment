@@ -33,6 +33,7 @@ export function createShipments() {
     ship(id) {
       const shipment = find(id);
       if (shipment.state === 'shipped') throw new Error('shipment already left');
+      if (shipment.state !== 'packed') throw new Error('shipment is not packed');
       shipment.state = 'shipped';
       return structuredClone(shipment);
     },
