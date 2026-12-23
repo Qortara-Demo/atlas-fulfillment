@@ -27,3 +27,10 @@ test('callers cannot change a stored shipment', () => {
   shipment.lines[0].quantity = 99;
   assert.equal(shipments.get(shipment.id).lines[0].quantity, 2);
 });
+
+test('a shipment cannot leave before it is packed', () => {
+  const shipments = createShipments();
+  const { id } = shipments.plan(order);
+  assert.throws(() => shipments.ship(id), /not packed/);
+  assert.equal(shipments.get(id).state, 'planned');
+});
